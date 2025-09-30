@@ -1,0 +1,40 @@
+# =========================
+# .htaccess para /gestor-api (compatible 2.2/2.4)
+# =========================
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /gestor-api/
+
+  # Marcar las peticiones OPTIONS (preflight) con una variable de entorno
+  RewriteCond %{REQUEST_METHOD} =OPTIONS
+  RewriteRule ^ - [E=IS_OPTIONS:1]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # CORS SOLO para preflight (cuando IS_OPTIONS=1)
+  Header always set Access-Control-Allow-Origin "http://localhost:5173" env=IS_OPTIONS
+  Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS" env=IS_OPTIONS
+  Header always set Access-Control-Allow-Headers "Content-Type, Authorization, X-API-Key" env=IS_OPTIONS
+  Header always set Content-Length "0" env=IS_OPTIONS
+  # Si usas cookies/sesión, descomenta:
+  # Header always set Access-Control-Allow-Credentials "true" env=IS_OPTIONS
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  # Si es OPTIONS, responder 204 desde Apache y no pasar a PHP
+  RewriteCond %{ENV:IS_OPTIONS} =1
+  RewriteRule ^ - [R=204,L]
+
+  # Preservar la cabecera Authorization para PHP
+  RewriteCond %{HTTP:Authorization} .+
+  RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # Front controller: todo lo que no exista va a index.php
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Para algunos setups PHP-FPM
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1

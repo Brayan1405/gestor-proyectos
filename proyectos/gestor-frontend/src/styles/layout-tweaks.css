@@ -1,0 +1,42 @@
+/* Hace que el área de contenido use toda la altura de la ventana */
+.content-wrapper{ 
+  min-height: calc(100vh - 56px);   /* ajusta 56px si tu header es diferente */
+  display:flex;
+  flex-direction:column;
+}
+.content { flex:1 1 auto; padding-bottom: 1rem; }
+
+/* Fila que obliga a que las columnas estiren su altura */
+.row.auto-stretch { align-items: stretch; }
+
+/* Cada columna se vuelve un contenedor flexible vertical */
+.row.auto-stretch > [class*="col-"] { 
+  display:flex; 
+  flex-direction:column;
+}
+
+/* Tarjetas que se expanden a ocupar toda la columna */
+.card.card-fill { 
+  flex: 1 1 auto; 
+  display:flex; 
+  min-height: 100%;
+}
+.card.card-fill .card-body { 
+  flex: 1 1 auto; 
+  display:flex; 
+  flex-direction:column; 
+}
+
+/* Quita espacio sobrante al final de las páginas */
+.content .card:last-child { margin-bottom: 0 !important; }
+
+/* Listas/tablas grandes: que crezcan pero con scroll interno */
+.card-body .table-responsive,
+.card-body .list-group { 
+  flex: 1 1 auto; 
+  overflow: auto; 
+}
+
+/* Reduce márgenes y separaciones para compactar */
+.gap-tight > .col, .gap-tight > [class*="col-"] { margin-bottom: .75rem; }
+.card { margin-bottom: 0; } /* AdminLTE mete margen por defecto */

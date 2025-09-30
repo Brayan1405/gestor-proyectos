@@ -1,0 +1,30 @@
+/* Fondo y centrado del formulario de login/registro */
+.auth-page {
+  min-height: calc(100vh - 56px); /* ajusta si tu barra superior tiene otra altura */
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* La tarjeta no debe encogerse: ancho cómodo y estable */
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Por si algún estilo global alteró el flujo del texto */
+.auth-page .card,
+.auth-page .card-body,
+.auth-page .alert,
+.auth-page h3 {
+  writing-mode: initial;
+  transform: none;
+  white-space: normal;
+}
+
+/* Evitar herencias de layouts con flex “full height” */
+.auth-page .row > [class*="col-"] {
+  display: block;
+}
